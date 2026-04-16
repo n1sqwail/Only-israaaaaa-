@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إسراء - My Little Ptitity</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #000000;
+            --poppy-red: #d32f2f;
+            --poppy-dark: #8b0000;
+            --poppy-center: #000000;
+            --stem-green: #1e3f2d;
+            --leaf-green: #2d5a27;
+            --text-color: #f5f5f5;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--bg-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .canvas {
+            width: 100%;
+            height: 100%;
+            max-width: 700px;
+            position: relative;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 0 15px rgba(211, 47, 47, 0.2));
+        }
+
+        .bouquet-group {
+            animation: gentleSway 5s ease-in-out infinite alternate,
+                       colorShift 12s linear infinite;
+            transform-origin: bottom center;
+        }
+
+        @keyframes colorShift {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .stem-path {
+            fill: none;
+            stroke: var(--stem-green);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawStem 4s ease-out forwards;
+        }
+
+        @keyframes drawStem { to { stroke-dashoffset: 0; } }
+
+        .petal {
+            fill: url(#poppyGradient);
+            opacity: 0;
+            transform-origin: center;
+            animation: openPoppy 2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        @keyframes openPoppy {
+            0% { opacity: 0; transform: scale(0) rotate(var(--rot)) translateY(10px); }
+            100% { opacity: 1; transform: scale(1) rotate(var(--rot)) translateY(0); }
+        }
+
+        .flower-center {
+            fill: #000;
+            opacity: 0;
+            animation: fadeInText 1s forwards;
+        }
+
+        .name-text {
+            font-family: 'Amiri', serif;
+            font-size: 65px;
+            fill: #fff;
+            opacity: 0;
+            text-anchor: middle;
+            filter: drop-shadow(0 0 10px gold);
+            animation: fadeInText 2s ease-in forwards 3s;
+        }
+
+        .subtitle-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 28px;
+            fill: var(--text-color);
+            opacity: 0;
+            text-anchor: middle;
+            animation: fadeInText 2s ease-in forwards 4.5s;
+        }
+
+        .love-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 32px;
+            fill: #ff4d4d;
+            opacity: 0;
+            text-anchor: middle;
+            animation: fadeInText 2s ease-in forwards 5.5s;
+        }
+
+        .heart {
+            fill: #ff4d4d;
+            animation: heartbeat 1.2s infinite;
+            transform-origin: center;
+        }
+
+        /* تنسيق الجملة الطويلة التي أردتها */
+        .long-message {
+            font-family: 'Segoe UI', sans-serif;
+            font-size: 13px;
+            fill: #bbb;
+            opacity: 0;
+            text-anchor: middle;
+            font-style: italic;
+            animation: fadeInText 3s ease-in forwards 6.5s;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        @keyframes fadeInText {
+            to { opacity: 1; transform: translateY(-10px); }
+        }
+
+        @keyframes gentleSway {
+            from { transform: rotate(-1deg); }
+            to { transform: rotate(1deg); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="canvas" onclick="location.reload()">
+        <svg viewBox="0 0 500 850">
+            <defs>
+                <radialGradient id="poppyGradient" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="var(--poppy-red)" />
+                    <stop offset="100%" stop-color="var(--poppy-dark)" />
+                </radialGradient>
+            </defs>
+
+            <g class="bouquet-group">
+                <path class="stem-path" d="M250,700 C250,600 240,400 250,150" />
+                <path class="stem-path" style="animation-delay: 1s;" d="M245,550 C180,500 120,420 100,350" />
+                <path class="stem-path" style="animation-delay: 2s;" d="M255,520 C350,500 420,430 400,330" />
+                
+                <text x="250" y="440" class="name-text">إسراء</text>
+                <text x="250" y="490" class="subtitle-text">For U My little ptitity</text>
+                
+                <g style="opacity: 0; animation: fadeInText 2s ease-in forwards 5.5s;">
+                    <text x="235" y="550" class="love-text">I Love u</text>
+                    <path class="heart" d="M305,535 C305,533 303,530 300,530 C297,530 295,532 295,535 C295,540 305,548 305,548 C305,548 315,540 315,535 C315,532 313,530 310,530 C307,530 305,533 305,535 Z" />
+                </g>
+
+                <text x="250" y="630" class="long-message">Know this, my dearest heart: You are not just a part of my life,</text>
+                <text x="250" y="655" class="long-message">you are the life in my days. In a world of fleeting moments,</text>
+                <text x="250" y="680" class="long-message">I choose you to be my forever. Losing you is like</text>
+                <text x="250" y="705" class="long-message">losing the light of my soul.</text>
+
+                <g transform="translate(250, 200)">
+                    <path class="petal" style="--rot: 0deg; animation-delay: 2.5s; transform-origin: 0 0;" d="M0,0 Q-70,-60 0,-140 Q70,-60 0,0" />
+                    <path class="petal" style="--rot: 90deg; animation-delay: 2.7s; transform-origin: 0 0;" d="M0,0 Q-70,-60 0,-140 Q70,-60 0,0" />
+                    <path class="petal" style="--rot: 180deg; animation-delay: 2.9s; transform-origin: 0 0;" d="M0,0 Q-70,-60 0,-140 Q70,-60 0,0" />
+                    <path class="petal" style="--rot: 270deg; animation-delay: 3.1s; transform-origin: 0 0;" d="M0,0 Q-70,-60 0,-140 Q70,-60 0,0" />
+                    <circle class="flower-center" cx="0" cy="0" r="18" style="animation-delay: 3.3s;" />
+                </g>
+
+                <g transform="translate(100, 350) scale(0.8) rotate(-20)">
+                    <path class="petal" style="--rot: 0deg; animation-delay: 3.5s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <path class="petal" style="--rot: 90deg; animation-delay: 3.7s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <path class="petal" style="--rot: 180deg; animation-delay: 3.9s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <path class="petal" style="--rot: 270deg; animation-delay: 4.1s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <circle class="flower-center" cx="0" cy="0" r="14" style="animation-delay: 4.3s;" />
+                </g>
+
+                <g transform="translate(400, 330) scale(0.7) rotate(30)">
+                    <path class="petal" style="--rot: 0deg; animation-delay: 4.0s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <path class="petal" style="--rot: 90deg; animation-delay: 4.2s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <path class="petal" style="--rot: 180deg; animation-delay: 4.4s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <path class="petal" style="--rot: 270deg; animation-delay: 4.6s; transform-origin: 0 0;" d="M0,0 Q-60,-50 0,-120 Q60,-50 0,0" />
+                    <circle class="flower-center" cx="0" cy="0" r="12" style="animation-delay: 4.8s;" />
+                </g>
+            </g>
+        </svg>
+    </div>
+
+</body>
+</html>
+
